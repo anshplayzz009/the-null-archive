@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d16">
+  <title>THE NULL ARCHIVE</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="grain"></div><div class="scanline"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#" aria-label="The Null Archive home">N<span>/</span>A</a>
+    <div class="status"><i></i> ARCHIVE CONNECTION: UNSTABLE</div>
+    <button id="soundBtn" class="icon-btn" aria-label="Toggle sound">SOUND OFF</button>
+  </header>
+
+  <main id="app">
+    <section id="intro" class="screen intro active">
+      <div class="intro-content">
+        <p class="eyebrow reveal">RESTRICTED ACCESS // FILE 0001</p>
+        <h1 class="hero-title reveal">THE NULL<br><em>ARCHIVE</em></h1>
+        <p class="tagline reveal">The truth was never saved.</p>
+        <p class="intro-copy reveal">A town has vanished from every official record.<br>Someone left its history behind. Someone wants it buried.</p>
+        <button id="enterBtn" class="primary-btn reveal">ENTER THE ARCHIVE <span>↗</span></button>
+        <p class="tiny reveal">HEADPHONES RECOMMENDED · PROGRESS SAVES LOCALLY</p>
+      </div>
+      <div class="intro-coordinate">40° 42' 11.8" N<br>GREYHAVEN // UNKNOWN</div>
+      <div class="orb"></div>
+    </section>
+
+    <section id="archive" class="screen archive">
+      <aside class="sidebar">
+        <div class="side-label">CASE DIRECTORY</div>
+        <h2>GREYHAVEN<span>_</span></h2>
+        <p class="case-status"><i></i> INVESTIGATION OPEN</p>
+        <nav>
+          <button class="nav-item selected" data-panel="overview">01 <span>Overview</span></button>
+          <button class="nav-item" data-panel="records">02 <span>Recovered records</span></button>
+          <button class="nav-item" data-panel="evidence">03 <span>Evidence board</span></button>
+        </nav>
+        <div class="side-bottom"><span>ARCHIVE BUILD 0.1.0</span><span>LOCAL SESSION</span></div>
+      </aside>
+
+      <section class="workspace">
+        <div class="workspace-head"><div><p class="eyebrow">PERSONAL ACCESS TERMINAL</p><h2 id="panelTitle">Case overview</h2></div><div class="clock">SESSION <b id="sessionTime">00:00</b></div></div>
+        <div id="overviewPanel" class="panel active">
+          <div class="welcome-card">
+            <div class="welcome-text"><p class="eyebrow">WELCOME BACK, INVESTIGATOR</p><h3>There is a hole<br>in the record.</h3><p>Greyhaven appears in fragments: a school register, a damaged photograph, a letter that was never sent. Every system insists the town never existed.</p><button class="text-btn" data-goto="records">EXAMINE RECOVERED RECORDS ↗</button></div>
+            <div class="map-art"><div class="map-grid"></div><div class="map-pin"></div><span>GREYHAVEN<br>LOCATION REDACTED</span></div>
+          </div>
+          <div class="stats"><div><span>RECOVERED FILES</span><b id="fileCount">0 / 5</b></div><div><span>PUZZLES SOLVED</span><b id="puzzleCount">0 / 2</b></div><div><span>CASE INTEGRITY</span><b id="integrity">UNKNOWN</b></div></div>
+          <div class="quote">“A missing page is an accident. A missing town is a decision.” <small>— E. VENN, UNSENT NOTE</small></div>
+        </div>
+        <div id="recordsPanel" class="panel">
+          <p class="section-intro">Five fragments survived the purge. Open each record and decide what it tells you.</p>
+          <div id="recordList" class="record-list"></div>
+        </div>
+        <div id="evidencePanel" class="panel">
+          <p class="section-intro">Connect the fragments. The archive rewards careful reading, not quick guesses.</p>
+          <div class="evidence-layout"><div id="evidenceList" class="evidence-list"></div><div class="deduction-card"><p class="eyebrow">WORKING THEORY</p><h3 id="theoryTitle">No conclusion yet.</h3><p id="theoryText">Recover records to build a defensible explanation.</p><button id="theoryBtn" class="primary-btn small">REVIEW CASE ↗</button></div></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card"><button id="closeModal" class="close-btn">CLOSE ×</button><p id="modalMeta" class="eyebrow"></p><h2 id="modalTitle"></h2><div id="modalBody" class="modal-body"></div><div id="modalActions"></div></div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="js/game.js"></script>
+</body>
+</html>
